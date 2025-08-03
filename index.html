@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police MDT - Mobile Data Terminal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="mdt-container">
+        <!-- Left Navigation Sidebar -->
+        <nav class="nav-sidebar">
+            <div class="badge-container">
+                <div class="police-badge">
+                    <div class="badge-star">★</div>
+                    <div class="badge-text">LSPD</div>
+                    <div class="badge-subtitle">POLICE</div>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-tab="dashboard">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Dashboard</span>
+                </li>
+                <li class="nav-item" data-tab="citizen-search">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Citizen Search</span>
+                </li>
+                <li class="nav-item" data-tab="vehicle-search">
+                    <span class="nav-icon">🚗</span>
+                    <span class="nav-text">Vehicle Search</span>
+                </li>
+                <li class="nav-item" data-tab="criminal-records">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Criminal Records</span>
+                </li>
+                <li class="nav-item" data-tab="warrants">
+                    <span class="nav-icon">⚖️</span>
+                    <span class="nav-text">Warrants</span>
+                </li>
+                <li class="nav-item" data-tab="tickets">
+                    <span class="nav-icon">🎫</span>
+                    <span class="nav-text">Tickets / Citations</span>
+                </li>
+                <li class="nav-item" data-tab="bolos">
+                    <span class="nav-icon">🔍</span>
+                    <span class="nav-text">BOLOs</span>
+                </li>
+                <li class="nav-item" data-tab="reports">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-text">Reports</span>
+                </li>
+                <li class="nav-item" data-tab="dispatch">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Dispatch Chat</span>
+                </li>
+                <li class="nav-item" data-tab="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <section class="tab-content active" id="dashboard">
+                <header class="content-header">
+                    <h1>Dashboard</h1>
+                    <div class="datetime" id="datetime"></div>
+                </header>
+                
+                <div class="dashboard-grid">
+                    <div class="officer-info card">
+                        <h2>Officer Information</h2>
+                        <div class="officer-details">
+                            <div class="officer-photo">
+                                <div class="photo-placeholder">👮‍♂️</div>
+                            </div>
+                            <div class="officer-data">
+                                <p><strong>Name:</strong> Officer John Smith</p>
+                                <p><strong>Badge:</strong> #2847</p>
+                                <p><strong>Unit:</strong> ADAM-12</p>
+                                <div class="duty-status">
+                                    <span>Status:</span>
+                                    <button class="status-toggle on-duty" id="dutyToggle">
+                                        <span class="status-indicator"></span>
+                                        <span class="status-text">On Duty</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-feed card">
+                        <h2>Recent Activity</h2>
+                        <div class="feed-items">
+                            <div class="feed-item priority-high">
+                                <span class="time">14:32</span>
+                                <span class="message">Code 3 - Armed Robbery in Progress</span>
+                            </div>
+                            <div class="feed-item priority-normal">
+                                <span class="time">14:28</span>
+                                <span class="message">Traffic Stop Completed - Plate ABC123</span>
+                            </div>
+                            <div class="feed-item priority-info">
+                                <span class="time">14:15</span>
+                                <span class="message">BOLO Alert - Suspect Vehicle Sighted</span>
+                            </div>
+                            <div class="feed-item priority-normal">
+                                <span class="time">14:02</span>
+                                <span class="message">Welfare Check - 1234 Grove Street</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-stats card">
+                        <h2>Today's Statistics</h2>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-number">7</span>
+                                <span class="stat-label">Traffic Stops</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">3</span>
+                                <span class="stat-label">Citations</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">2</span>
+                                <span class="stat-label">Arrests</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">Calls Responded</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Citizen Search Tab -->
+            <section class="tab-content" id="citizen-search">
+                <header class="content-header">
+                    <h1>Citizen Search</h1>
+                </header>
+                
+                <div class="search-container">
+                    <div class="search-form card">
+                        <input type="text" id="citizenSearch" placeholder="Enter citizen name or ID number">
+                        <button class="search-btn" onclick="searchCitizen()">Search</button>
+                    </div>
+                    
+                    <div class="citizen-results" id="citizenResults" style="display: none;">
+                        <div class="citizen-profile card">
+                            <div class="profile-header">
+                                <div class="citizen-photo">
+                                    <div class="photo-placeholder">👤</div>
+                                </div>
+                                <div class="citizen-basic">
+                                    <h2 id="citizenName">Michael Rodriguez</h2>
+                                    <p id="citizenId">ID: #847291</p>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-details">
+                                <div class="detail-section">
+                                    <h3>Personal Information</h3>
+                                    <div class="detail-grid">
+                                        <div class="detail-item">
+                                            <label>Date of Birth:</label>
+                                            <span id="citizenDob">03/15/1985</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Address:</label>
+                                            <span id="citizenAddress">1247 Grove Street, Los Santos</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Phone:</label>
+                                            <span id="citizenPhone">(555) 123-4567</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Gang Affiliation:</label>
+                                            <span id="citizenGang" class="gang-none">None</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3>Licenses & Permits</h3>
+                                    <div class="licenses-grid">
+                                        <div class="license-item valid">
+                                            <span class="license-icon">🚗</span>
+                                            <span class="license-name">Driver's License</span>
+                                            <span class="license-status">Valid</span>
+                                        </div>
+                                        <div class="license-item expired">
+                                            <span class="license-icon">🔫</span>
+                                            <span class="license-name">Firearms Permit</span>
+                                            <span class="license-status">Expired</span>
+                                        </div>
+                                        <div class="license-item none">
+                                            <span class="license-icon">🛩️</span>
+                                            <span class="license-name">Pilot License</span>
+                                            <span class="license-status">None</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3>Criminal Record Summary</h3>
+                                    <div class="criminal-record">
+                                        <div class="record-item">
+                                            <span class="record-date">2023-08-15</span>
+                                            <span class="record-charge">Speeding - $150 Fine</span>
+                                        </div>
+                                        <div class="record-item">
+                                            <span class="record-date">2022-12-03</span>
+                                            <span class="record-charge">Disorderly Conduct - Warning</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3>Officer Notes</h3>
+                                    <textarea class="notes-area" placeholder="Add notes about this citizen..."></textarea>
+                                    <button class="save-notes-btn">Save Notes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vehicle Search Tab -->
+            <section class="tab-content" id="vehicle-search">
+                <header class="content-header">
+                    <h1>Vehicle Search</h1>
+                </header>
+                
+                <div class="search-container">
+                    <div class="search-form card">
+                        <input type="text" id="vehicleSearch" placeholder="Enter license plate number">
+                        <button class="search-btn" onclick="searchVehicle()">Search</button>
+                    </div>
+                    
+                    <div class="vehicle-results" id="vehicleResults" style="display: none;">
+                        <div class="vehicle-profile card">
+                            <div class="vehicle-header">
+                                <div class="vehicle-photo">
+                                    <div class="photo-placeholder">🚗</div>
+                                </div>
+                                <div class="vehicle-basic">
+                                    <h2 id="vehiclePlate">ABC-123</h2>
+                                    <div class="stolen-indicator" id="stolenIndicator" style="display: none;">
+                                        <span class="stolen-badge">STOLEN</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="vehicle-details">
+                                <div class="detail-section">
+                                    <h3>Vehicle Information</h3>
+                                    <div class="detail-grid">
+                                        <div class="detail-item">
+                                            <label>Make:</label>
+                                            <span id="vehicleMake">Vapid</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Model:</label>
+                                            <span id="vehicleModel">Dominator</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Color:</label>
+                                            <span id="vehicleColor">Metallic Black</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Year:</label>
+                                            <span id="vehicleYear">2023</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3>Owner Information</h3>
+                                    <div class="detail-grid">
+                                        <div class="detail-item">
+                                            <label>Owner:</label>
+                                            <span id="vehicleOwner">Michael Rodriguez</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Registration:</label>
+                                            <span id="vehicleRegistration" class="status-valid">Valid</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Insurance:</label>
+                                            <span id="vehicleInsurance" class="status-valid">Valid</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3>Previous Stops</h3>
+                                    <div class="stops-history">
+                                        <div class="stop-item">
+                                            <span class="stop-date">2023-11-28 14:30</span>
+                                            <span class="stop-reason">Speeding - Citation Issued</span>
+                                            <span class="stop-officer">Officer J. Smith #2847</span>
+                                        </div>
+                                        <div class="stop-item">
+                                            <span class="stop-date">2023-09-15 09:45</span>
+                                            <span class="stop-reason">Routine Traffic Stop - Warning</span>
+                                            <span class="stop-officer">Officer K. Johnson #1923</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dispatch Chat Tab -->
+            <section class="tab-content" id="dispatch">
+                <header class="content-header">
+                    <h1>Dispatch Communications</h1>
+                </header>
+                
+                <div class="dispatch-container">
+                    <div class="chat-area card">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message priority-high">
+                                <span class="message-time">14:32:15</span>
+                                <span class="message-sender">DISPATCH</span>
+                                <span class="message-content">All units, Code 3 response requested at 1247 Grove Street for armed robbery in progress</span>
+                            </div>
+                            <div class="message priority-normal">
+                                <span class="message-time">14:30:42</span>
+                                <span class="message-sender">UNIT-12</span>
+                                <span class="message-content">Traffic stop complete, no citations issued</span>
+                            </div>
+                            <div class="message priority-info">
+                                <span class="message-time">14:28:15</span>
+                                <span class="message-sender">DISPATCH</span>
+                                <span class="message-content">BOLO: Silver sedan, plate XYZ-789, wanted in connection with hit and run</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <select class="message-priority" id="messagePriority">
+                                <option value="normal">Normal</option>
+                                <option value="high">High Priority</option>
+                                <option value="info">Information</option>
+                            </select>
+                            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message...">
+                            <button class="send-btn" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Placeholder sections for other tabs -->
+            <section class="tab-content" id="criminal-records">
+                <header class="content-header">
+                    <h1>Criminal Records Database</h1>
+                </header>
+                <div class="placeholder-content card">
+                    <p>Criminal Records search functionality coming soon...</p>
+                </div>
+            </section>
+
+            <section class="tab-content" id="warrants">
+                <header class="content-header">
+                    <h1>Active Warrants</h1>
+                </header>
+                <div class="placeholder-content card">
+                    <p>Warrants database coming soon...</p>
+                </div>
+            </section>
+
+            <section class="tab-content" id="tickets">
+                <header class="content-header">
+                    <h1>Tickets & Citations</h1>
+                </header>
+                <div class="placeholder-content card">
+                    <p>Citation management system coming soon...</p>
+                </div>
+            </section>
+
+            <section class="tab-content" id="bolos">
+                <header class="content-header">
+                    <h1>Be On the Look Out (BOLO)</h1>
+                </header>
+                <div class="placeholder-content card">
+                    <p>BOLO management system coming soon...</p>
+                </div>
+            </section>
+
+            <section class="tab-content" id="reports">
+                <header class="content-header">
+                    <h1>Incident Reports</h1>
+                </header>
+                <div class="placeholder-content card">
+                    <p>Report filing system coming soon...</p>
+                </div>
+            </section>
+
+            <section class="tab-content" id="settings">
+                <header class="content-header">
+                    <h1>System Settings</h1>
+                </header>
+                <div class="placeholder-content card">
+                    <p>Settings panel coming soon...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
